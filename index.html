@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANTER.TECH | Official</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #300 0%, #000 100%);
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(3rem, 15vw, 9rem);
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #fff 30%, #ff4500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(255, 69, 0, 0.5));
+            animation: floatHero 4s ease-in-out infinite;
+        }
+
+        @keyframes floatHero {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- MENU BOCZNE --- */
+        .menu-btn {
+            position: fixed; top: 30px; right: 30px; z-index: 1000;
+            cursor: pointer; background: rgba(255, 69, 0, 0.2);
+            padding: 15px; border-radius: 12px; backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 69, 0, 0.3);
+        }
+
+        .bar { width: 30px; height: 3px; background: #fff; margin: 6px 0; display: block; transition: 0.3s; }
+
+        .side-menu {
+            position: fixed; top: 0; right: -350px; width: 320px; height: 100%;
+            background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(20px);
+            z-index: 999; transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 100px 40px; border-left: 2px solid #ff4500;
+        }
+
+        .side-menu.active { right: 0; }
+        
+        .side-menu h2 { color: #ff4500; margin-bottom: 20px; font-size: 1.5rem; }
+        
+        .egg-trigger {
+            margin-top: 30px; color: #ff4500; cursor: pointer;
+            font-weight: bold; text-decoration: underline; display: block;
+        }
+
+        /* --- LINKI (TO TU ZMIENIŁEM) --- */
+        .content { padding: 150px 20px; text-align: center; }
+        
+        .nav-link {
+            display: block; max-width: 400px; margin: 20px auto;
+            padding: 25px; background: #0a0a0a; border: 1px solid #222;
+            color: white; text-decoration: none; font-weight: 700;
+            border-radius: 8px; transition: 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-link:hover {
+            border-color: #ff4500; background: #1a0800;
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(255, 69, 0, 0.3);
+        }
+
+        /* --- JAJKO --- */
+        #egg { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); font-size: 50px; z-index: 2000; display: none; }
+        .broken-text { position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%); color: #ffcc00; font-weight: 900; font-size: 2rem; display: none; }
+
+        footer { text-align: center; padding: 60px; color: #333; letter-spacing: 5px; font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+
+    <div id="egg">🥚</div>
+    <div id="made-by" class="broken-text">MADE BY GEMINI</div>
+
+    <div class="menu-btn" onclick="toggleMenu()">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </div>
+
+    <div class="side-menu" id="sideMenu">
+        <h2>O PROJEKCIE</h2>
+        <p>Twórca: <strong>XxDenarekX</strong></p>
+        <p>Właściciel: <strong>Anter.tech</strong></p>
+        <span class="egg-trigger" onclick="dropEgg()">O NAS (KLIKNIJ MNIE!)</span>
+    </div>
+
+    <section class="hero">
+        <h1>ANTER.TECH</h1>
+        <p style="color: #600; font-weight: bold; letter-spacing: 3px;">STRONA OFICJALNA</p>
+    </section>
+
+    <div class="content">
+        <a href="kolekcja.html" class="nav-link">Moja Kolekcja</a>
+        <a href="pytania.html" class="nav-link">Zadaj Pytanie</a>
+        <a href="pomysly.html" class="nav-link">Pomysły na filmy</a>
+    </div>
+
+    <footer>
+        ANTER.TECH 2026 | NIE ROZPOWSZECHNIAĆ
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sideMenu').classList.toggle('active');
+        }
+
+        function dropEgg() {
+            toggleMenu();
+            const egg = document.getElementById('egg');
+            const madeBy = document.getElementById('made-by');
+            egg.style.display = 'block';
+            egg.style.top = '-100px';
+            madeBy.style.display = 'none';
+            let pos = -100;
+            let target = window.innerHeight - 100;
+            let id = setInterval(frame, 5);
+            function frame() {
+                if (pos >= target) {
+                    clearInterval(id);
+                    egg.innerHTML = '🍳';
+                    setTimeout(() => {
+                        egg.style.display = 'none';
+                        egg.innerHTML = '🥚';
+                        madeBy.style.display = 'block';
+                        window.scrollTo(0, document.body.scrollHeight);
+                    }, 500);
+                } else {
+                    pos += 8;
+                    egg.style.top = pos + 'px';
+                    egg.style.transform = `translateX(-50%) rotate(${pos}deg)`;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

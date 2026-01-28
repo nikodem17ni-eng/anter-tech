@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja Kolekcja | ANTER.TECH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 0;
+            border-bottom: 2px solid #ff4500;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            text-shadow: 0 0 15px #ff4500;
+        }
+
+        /* Siatka kolekcji */
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .item-card {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .item-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #333;
+        }
+
+        .item-info { padding: 15px; }
+        .item-info h3 { color: #ff4500; margin-bottom: 10px; }
+
+        /* Panel Moderatora */
+        #mod-panel {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #1a0800;
+            border: 2px dashed #ff4500;
+            border-radius: 10px;
+            display: none; /* Ukryte domyślnie */
+        }
+
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #ff4500;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+
+        button:hover { background: #ff6a00; }
+
+        .admin-login-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #333;
+            font-size: 0.7rem;
+            width: auto;
+            padding: 5px 10px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #ff4500;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-btn">← Wróć do strony głównej</a>
+
+    <header>
+        <h1>MOJA KOLEKCJA</h1>
+        <p>Miejsce na Twoje itemy i opisy</p>
+    </header>
+
+    <div class="collection-grid" id="collectionGrid">
+        <div class="item-card">
+            <img src="https://via.placeholder.com/300x200" alt="Przykład">
+            <div class="item-info">
+                <h3>Przykładowy Item</h3>
+                <p>To jest opis, który dodał właściciel.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="mod-panel">
+        <h2 style="text-align: center; color: #ff4500;">PANEL MODERATORA</h2>
+        <input type="text" id="imgUrl" placeholder="Link do zdjęcia (URL)">
+        <input type="text" id="itemTitle" placeholder="Nazwa itemu">
+        <textarea id="itemDesc" placeholder="Opis przedmiotu"></textarea>
+        <button onclick="addItem()">DODAJ DO KOLEKCJI</button>
+    </div>
+
+    <button class="admin-login-btn" onclick="adminLogin()">Zaloguj jako Mod</button>
+
+    <script>
+        // Funkcja logowania (bardzo prosta)
+        function adminLogin() {
+            const pass = prompt("Podaj hasło moderatora:");
+            if (pass === "admin123") {
+                document.getElementById('mod-panel').style.display = "block";
+                alert("Witaj mordo! Możesz teraz dodawać itemy.");
+            } else {
+                alert("Błędne hasło!");
+            }
+        }
+
+        // Funkcja dodawania elementu na stronę
+        function addItem() {
+            const url = document.getElementById('imgUrl').value;
+            const title = document.getElementById('itemTitle').value;
+            const desc = document.getElementById('itemDesc').value;
+
+            if(url && title && desc) {
+                const grid = document.getElementById('collectionGrid');
+                
+                const newCard = document.createElement('div');
+                newCard.className = 'item-card';
+                newCard.innerHTML = `
+                    <img src="${url}" alt="${title}">
+                    <div class="item-info">
+                        <h3>${title}</h3>
+                        <p>${desc}</p>
+                    </div>
+                `;
+                
+                grid.appendChild(newCard);
+                
+                // Czyszczenie pól
+                document.getElementById('imgUrl').value = "";
+                document.getElementById('itemTitle').value = "";
+                document.getElementById('itemDesc').value = "";
+            } else {
+                alert("Wypełnij wszystkie pola!");
+            }
+        }
+    </script>
+</body>
+</html>
